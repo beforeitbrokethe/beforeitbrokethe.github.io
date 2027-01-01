@@ -18,12 +18,11 @@ function play(a, start) {
 
 // The contact form. Nothing leaves the page until someone presses send.
 for (const f of document.querySelectorAll('form.contact')) {
-  const done = f.nextElementSibling, pick = f.querySelector('select'), button = f.querySelector('button');
+  const done = f.nextElementSibling, button = f.querySelector('button');
   f.hidden = false;
   const show = (box, bad) => { document.getElementById(box.id + '-error').hidden = !bad; bad ? box.setAttribute('aria-invalid', 'true') : box.removeAttribute('aria-invalid'); return bad; };
   const wrong = { message: b => !b.value.trim(), email: b => b.value.trim() && !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(b.value.trim()) };
   for (const n in wrong) f.elements[n].addEventListener('input', e => { if (e.target.hasAttribute('aria-invalid')) show(e.target, wrong[n](e.target)); });
-  if (pick) { const m = document.referrer.match(/^https?:\/\/([^/]+)\/videos\/([^/]+)\//), o = m && m[1] === location.host && pick.querySelector(`option[data-slug="${CSS.escape(m[2])}"]`); if (o) o.selected = true; }
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const bad = Object.keys(wrong).filter(n => show(f.elements[n], wrong[n](f.elements[n])));
