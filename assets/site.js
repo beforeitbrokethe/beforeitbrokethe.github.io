@@ -4,7 +4,7 @@ document.addEventListener('click', e => {
   if (c) { const p = document.querySelector('.player'); if (p) { e.preventDefault(); play(p, c.dataset.start); p.scrollIntoView({block: 'center'}); } return; }
   const a = e.target.closest('a.player');
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-  e.preventDefault(); play(a, 0);
+  e.preventDefault(); play(a, a.closest('.page') && parseInt(new URLSearchParams(location.search).get('t')) || 0);
 });
 function play(a, start) {
   const f = document.createElement('iframe');
