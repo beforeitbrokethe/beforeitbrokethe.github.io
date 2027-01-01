@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://beforeitbrokethe.github.io/sitemap.xml
