@@ -8,7 +8,8 @@ document.addEventListener('click', e => {
 });
 function play(a, start) {
   const f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1&rel=0&playsinline=1&start=${start}`;
+  const src = `https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1&rel=0&playsinline=1&start=${start}`;
+  f.src = window.trackPlayer ? trackPlayer(f, src, a.dataset.id, a.dataset.title) : src;
   f.title = a.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
   f.referrerPolicy = 'strict-origin-when-cross-origin';
   const d = document.createElement('div');
@@ -32,6 +33,7 @@ for (const f of document.querySelectorAll('form.contact')) {
     const data = new URLSearchParams(new FormData(f)); data.set('page', location.origin + location.pathname);
     let ok = false;
     try { ok = (await (await fetch(f.dataset.to, { method: 'POST', body: data, credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(30000) })).json()).ok; } catch { }
+    document.dispatchEvent(new CustomEvent('contact-sent', { detail: ok }));
     button.removeAttribute('aria-disabled'); button.textContent = 'Send message';
     done.textContent = ok ? 'Thank you. Your message has been sent.' : 'Sorry, we could not confirm that your message was sent. It is still here, so you can try again, or email beforeitbrokethe@gmail.com.';
     if (ok) { f.hidden = true; done.focus(); }
